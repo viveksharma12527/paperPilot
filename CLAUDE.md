@@ -4,9 +4,9 @@ Answers questions about research papers. Every claim carries a page number and a
 
 Full requirements, architecture and task list: `docs/design.md`. Read the relevant section before starting a task.
 
-**Current phase: 1 (Prototype).** P1-P7 are done, and the results are in `docs/log.md`. The phase passes once Vivek has reviewed the 10 marked questions in `evals/questions.csv`. Update this line when a phase passes its exit test.
+**Current phase: 2 (Alpha).** Phase 1 passed on 2026-12-24. A1 is done, and A2 is next. Results are in `docs/log.md`. Update this line when a task is done or a phase passes its exit test.
 
-The prototype differs from the design in two places: `search.py` also does the embedding, and `Claim` has no `verified` field because `citations.py` works it out when the answer is shown.
+The code differs from the design in one place: `Claim` has no `verified` field because `citations.py` works it out when the answer is shown.
 
 ## How to work with me
 
