@@ -73,7 +73,7 @@ def test_quote_check(quote, expected):
 
 
 def test_only_real_quotes_are_shown_as_verified():
-    chunks = [Chunk(id=0, page=4, text=PASSAGE)]
+    chunks = [Chunk(id=0, paper="A", page=4, text=PASSAGE)]
     real = "The efficient model reaches an error of"
     claims = [
         Claim(text="real", chunk_id=0, quote=real),
@@ -81,9 +81,9 @@ def test_only_real_quotes_are_shown_as_verified():
         Claim(text="wrong chunk", chunk_id=9, quote=real),
     ]
     output = format_answer(Answer(found=True, claims=claims), chunks)
-    assert output.count("page 4, quote verified") == 1
+    assert output.count("A, page 4, quote verified") == 1
     assert output.count("NOT VERIFIED") == 2
 
 
 def test_missing_answer_is_refused():
-    assert format_answer(Answer(found=False, claims=[]), []).startswith("Not in the paper")
+    assert format_answer(Answer(found=False, claims=[]), []).startswith("Not in the papers")

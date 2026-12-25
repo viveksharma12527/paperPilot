@@ -1,0 +1,6 @@
+[server]
+showEmailPrompt = false
+address = "localhost"  # there is no login yet, so don't open it to the network
+
+[browser]
+gatherUsageStats = false

@@ -256,10 +256,10 @@ Finish each phase by passing its exit test. Each task is small enough for one Cl
 
 - [x] A1: Store papers and chunks in PostgreSQL with pgvector, and skip duplicates (FR-6)
 - [ ] A2: Build 50 test questions: 25 simple, 15 across papers, 10 unanswerable
-- [ ] A3: Write the scoring script, and save the first scores as the baseline
-- [ ] A4: Add keyword search, combine it with vector search, and compare scores
-- [ ] A5: Add the reranker, and compare scores
-- [ ] A6: Build the Streamlit page for upload, chat and citations (FR-7, FR-8)
+- [x] A3: Write the scoring script, and save the first scores as the baseline
+- [x] A4: Add keyword search, combine it with vector search, and compare scores
+- [x] A5: Add the reranker, and compare scores
+- [x] A6: Build the Streamlit page for upload, chat and citations (FR-7, FR-8)
 - [ ] A7: Run tests on every push with GitHub Actions
 
 **Exit test:** NFR-1 to NFR-4 are met on simple and unanswerable questions. Record the across-paper scores as the baseline for beta.

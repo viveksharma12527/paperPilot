@@ -1,0 +1,51 @@
+type,question,expected_answer,evidence
+simple,What is the largest number of parameters in a mixture-of-experts layer trained by Shazeer et al.?,Up to 137 billion,1701.06538:1;1701.06538:8;1701.06538:16
+simple,Which two components does noisy top-k gating add to the softmax gating network?,"Sparsity and noise (tunable Gaussian noise, then only the top k values are kept)",1701.06538:4
+simple,How many experts were active per input in the 1 billion word language models of Shazeer et al.?,4,1701.06538:6;1701.06538:14
+simple,"What does the gating network tend to do if expert use is not balanced, according to Shazeer et al.?","It keeps giving large weights to the same few experts, and this reinforces itself because those experts are trained faster",1701.06538:5
+simple,What test BLEU score did the MoE model with 2048 experts reach on WMT'14 English to French after longer training?,40.56,1701.06538:8;1701.06538:9
+simple,"In the 100 billion word experiment, which number of experts gave the lowest test perplexity, and what happened with more experts?",65536 experts was best; perplexity got worse at 131072 experts,1701.06538:8;1701.06538:16
+simple,On which language pair did the multilingual MoE model score a lower BLEU than the multilingual GNMT model?,English to Korean (16.62 against 18.41),1701.06538:9
+simple,What test perplexity did Shazeer et al. measure when both the importance loss and the load loss were set to zero?,39.8,1701.06538:13
+simple,How many GPUs were used to train the 131072-expert language model?,128,1701.06538:16
+simple,What was the maximum segment length used in training by Wang and Yamagishi?,4 seconds,2111.07725:3
+simple,Which layers make up the LLGF back end?,"A light CNN (LCNN), two bidirectional LSTM layers, global average pooling and a fully connected output layer",2111.07725:2
+simple,"Which self-supervised model compared by Wang and Yamagishi has the most parameters, and how many?","HuBERT-XL, 964 million",2111.07725:2
+simple,What learning rate did Wang and Yamagishi use when fine-tuning the front end?,1e-6 (1 x 10^-6),2111.07725:3
+simple,Which two pre-trained front ends worked best when kept fixed in the study by Wang and Yamagishi?,W2V-Large2 and W2V-XLSR,2111.07725:4
+simple,Which frequency band did countermeasures with a self-supervised front end mainly rely on?,0.1 to 2.4 kHz,2111.07725:6
+simple,What EER did the LFCC baseline get on the ASVspoof 2019 LA test subset when the 5.6 to 7.2 kHz band was filtered out?,46%,2111.07725:6
+simple,What EER did the fixed W2V-Large2 front end with the LLGF back end get on the 2019 LA test set in its best round?,0.86%,2111.07725:3;2111.07725:11
+simple,"How many rounds was each countermeasure trained for by Wang and Yamagishi, and what differed between rounds?","Three rounds, each with a different random seed for the initial network weights",2111.07725:3
+simple,By how much did the best MoE model of Daumain et al. reduce the macro EER compared with the baseline?,From 5.46% to 4.81% (11.9% relative improvement),2606.14639:1;2606.14639:2;2606.14639:5;2606.14639:6
+simple,In which transformer layers did inserting MoE layers work best for Daumain et al.?,The last six of the 13 layers used,2606.14639:4;2606.14639:5
+simple,How are the experts initialised when Daumain et al. convert a layer to a MoE layer?,With the weights of the original pretrained feed-forward module,2606.14639:2;2606.14639:6
+simple,Which pooling strategy for the gating network gave the lowest macro EER in Daumain et al.?,Statistical pooling (4.81%),2606.14639:5
+simple,How many samples in total are in the training corpora of Daumain et al.?,"1,411,519",2606.14639:3
+simple,What macro EER did the LoRA-based MoE with rank 64 reach?,6.66%,2606.14639:5
+simple,What weight did Daumain et al. give the auxiliary load-balancing loss?,0.01 (1 x 10^-2),2606.14639:4
+across,How do the training segment lengths of Wang and Yamagishi and of Daumain et al. compare?,Wang and Yamagishi: at most 4 seconds. Daumain et al.: 2 seconds,2111.07725:3 + 2606.14639:4
+across,"Do experts specialise, according to Shazeer et al. and Daumain et al.?","Shazeer et al.: yes, by syntax and meaning. Daumain et al.: no clear specialisation",1701.06538:3;1701.06538:18 + 2606.14639:6
+across,How many experts are active per input in the language models of Shazeer et al. and in the best model of Daumain et al.?,Shazeer et al.: 4. Daumain et al.: 1,1701.06538:6;1701.06538:14 + 2606.14639:5
+across,Which extra losses do Shazeer et al. and Daumain et al. use to keep expert use balanced?,Shazeer et al.: an importance loss and a load loss. Daumain et al.: one auxiliary load-balancing loss,1701.06538:5;1701.06538:13;1701.06538:15;1701.06538:17 + 1701.06538:6;1701.06538:13;1701.06538:15;1701.06538:17 + 2606.14639:3
+across,What is the largest number of experts per MoE layer tried by Shazeer et al. and by Daumain et al.?,Shazeer et al.: 131072. Daumain et al.: 5,1701.06538:8;1701.06538:16 + 2606.14639:5
+across,"How large is the largest MoE model in Shazeer et al. compared with the largest in Daumain et al., in parameters?",Shazeer et al.: about 137 billion (137.7 billion counting the whole model). Daumain et al.: 507 million (all 13 layers converted),1701.06538:1;1701.06538:8;1701.06538:16 + 2606.14639:5
+across,What learning rates did Wang and Yamagishi use for fine-tuning and Daumain et al. use at the start of training?,"Wang and Yamagishi: 1e-6. Daumain et al.: 2e-5, decayed to 1e-6",2111.07725:3 + 2606.14639:4
+across,What batch sizes did Wang and Yamagishi use for fine-tuning and Daumain et al. use for training?,Wang and Yamagishi: 8. Daumain et al.: 128,2111.07725:3 + 2606.14639:4
+across,How does the anti-spoofing training data of Daumain et al. differ from that of Wang and Yamagishi?,"Wang and Yamagishi train only on ASVspoof 2019 LA. Daumain et al. train on six corpora: ASVspoof5, ASVspoof2019 LA, ADD22, FakeOrReal, Codecfake and MLAAD",2111.07725:1;2111.07725:2;2111.07725:3;2111.07725:4;2111.07725:6;2111.07725:9;2111.07725:10;2111.07725:11 + 2606.14639:3
+across,Which self-supervised model family did Daumain et al. test that Wang and Yamagishi did not?,WavLM (both test Wav2vec 2.0 and HuBERT),2111.07725:2 + 2606.14639:4;2606.14639:5
+across,Do the results of Wang and Yamagishi and of Daumain et al. favour training the self-supervised model rather than keeping it frozen?,"Yes, both. Wang and Yamagishi: fine-tuning gave similar or lower EERs than a fixed front end. Daumain et al.: full fine-tuning beat LoRA experts on a frozen model, though the comparison does not isolate the cause",2111.07725:3;2111.07725:4;2111.07725:6 + 2606.14639:5;2606.14639:6
+across,Which transformer layer outputs feed the classifier in Wang and Yamagishi's main setup and in Daumain et al.?,"Wang and Yamagishi: only the last layer. Daumain et al.: the first 13 layers, combined by MHFA",2111.07725:10 + 2606.14639:4
+across,Where is the MoE layer placed in the language models of Shazeer et al. and in the speech model of Daumain et al.?,Shazeer et al.: between stacked LSTM layers. Daumain et al.: in place of the feed-forward block in selected transformer layers,1701.06538:1;1701.06538:3;1701.06538:6;1701.06538:14;1701.06538:16 + 2606.14639:1;2606.14639:2;2606.14639:3;2606.14639:6
+across,How often are experts chosen in the language models of Shazeer et al. compared with Daumain et al.?,Shazeer et al.: separately at each position in the text. Daumain et al.: once for the whole utterance,1701.06538:3;1701.06538:5 + 2606.14639:3;2606.14639:4
+across,Which optimiser did each of the three papers use?,Shazeer et al.: Adam. Wang and Yamagishi: Adam. Daumain et al.: AdamW,1701.06538:15;1701.06538:16;1701.06538:17 + 2111.07725:3 + 2606.14639:4
+unanswerable,How many GPUs did Daumain et al. train on?,Not in the paper,
+unanswerable,What EER did Shazeer et al. report on ASVspoof 2019?,Not in the paper,
+unanswerable,What EER did Wang and Yamagishi get with a WavLM front end?,Not in the paper,
+unanswerable,How many hours did it take Wang and Yamagishi to fine-tune W2V-XLSR?,Not in the paper,
+unanswerable,What is the inference time in milliseconds of the best MoE model of Daumain et al.?,Not in the paper,
+unanswerable,What BLEU score did Shazeer et al. get for English to Chinese translation?,Not in the paper,
+unanswerable,Which GPU model did Wang and Yamagishi use for training?,Not in the paper,
+unanswerable,What dropout rate did Daumain et al. use?,Not in the paper,
+unanswerable,How accurate were human listeners at spotting spoofed speech in the study by Daumain et al.?,Not in the paper,
+unanswerable,What min t-DCF did the best MoE model of Daumain et al. reach?,Not in the paper,

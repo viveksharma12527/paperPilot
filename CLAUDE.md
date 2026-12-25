@@ -4,7 +4,7 @@ Answers questions about research papers. Every claim carries a page number and a
 
 Full requirements, architecture and task list: `docs/design.md`. Read the relevant section before starting a task.
 
-**Current phase: 2 (Alpha).** Phase 1 passed on 2026-12-24. A1 is done, and A2 is next. Results are in `docs/log.md`. Update this line when a task is done or a phase passes its exit test.
+**Current phase: 2 (Alpha).** Phase 1 passed on 2026-12-24. A1 and A3 to A7 are built. A2 waits for Vivek to check the answers in `evals/test_set.csv`, and A7 has not run on GitHub yet. Results are in `docs/log.md`. Update this line when a task is done or a phase passes its exit test.
 
 The code differs from the design in one place: `Claim` has no `verified` field because `citations.py` works it out when the answer is shown.
 
